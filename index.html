@@ -1,72 +1,124 @@
 <!doctype html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at https://mozilla.org/MPL/2.0/.
+   - Copyright (c) 2026 Multiport -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="color-scheme" content="light dark">
   <meta name="description" content="OnePrivada Silk is a private web browser that blocks ads and trackers, with a built-in AI chat.">
   <title>OnePrivada Silk — a private browser</title>
-  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <a class="brand" href="#top"><img src="logo.svg" alt="" width="36" height="36"> OnePrivada Silk</a>
-    <nav>
-      <a href="#features">Features</a>
-      <a href="#addons">Add-ons</a>
-      <a class="button small" href="#download">Download</a>
-    </nav>
-  </header>
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <linearGradient id="ic" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5b2be0"/><stop offset="1" stop-color="#d6338a"/></linearGradient>
+  </svg>
 
-  <main id="top">
-    <section class="hero">
-      <img src="logo.svg" alt="OnePrivada Silk logo" width="112" height="112">
-      <h1>Browse smoothly. Stay private.</h1>
-      <p>Silk blocks ads and trackers from the start, and looks the way you're used to.</p>
-      <a class="button" href="#download">Get Silk</a>
+  <div class="hero-wrap" id="top">
+    <header class="wrap">
+      <a class="brand" href="#top"><img src="mark-light.svg" alt="" width="34" height="31"> Silk</a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#addons">Add-ons</a>
+        <a href="https://github.com/multiporttm/firefox">Source</a>
+      </nav>
+      <a class="button violet small" href="#download">Get Silk</a>
+    </header>
+
+    <section class="hero wrap">
+      <p class="kicker">The private browser from OnePrivada</p>
+      <h1>Browse smoothly.<br>Stay private.</h1>
+      <p class="lead">Ads and trackers are blocked from the start, in a browser that looks the way you're used to.</p>
+      <a class="button gold" href="#download">Get Silk ↓</a>
+
+      <div class="window" aria-hidden="true">
+        <div class="bar">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="tab on">New Tab</span><span class="tab">PortAI</span>
+        </div>
+        <div class="address"><span></span>Search with DuckDuckGo or enter address</div>
+        <div class="page"><img src="mark.svg" alt="" width="120" height="111"></div>
+      </div>
     </section>
+  </div>
 
-    <section id="features">
-      <h2>What you get</h2>
-      <ul class="cards">
-        <li><h3>Blocking built in</h3><p>uBlock Origin and strict tracking protection block ads, trackers and known scam sites.</p></li>
-        <li><h3>Private by default</h3><p>DuckDuckGo search, HTTPS-only browsing and no usage data sent about you.</p></li>
-        <li><h3>Your choice of look</h3><p>Pick a Chrome, Brave, Edge, Safari or Firefox style the first time you open it.</p></li>
-        <li><h3>PortAI in the sidebar</h3><p>Chat with <a href="https://portai.multiportllc.com/">PortAI</a> without leaving your page.</p></li>
+  <main>
+    <div class="dark" id="features">
+      <ul class="cards wrap">
+      <li class="card">
+        <p class="kicker">Privacy</p>
+        <h3>Private by default</h3>
+        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5l22 8v17c0 14-9 24-22 29C19 54 10 44 10 30V13z" fill="url(#ic)"/><path d="M22 32l7 7 14-15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p>uBlock Origin and strict tracking protection block ads, trackers and known scam sites.</p>
+      </li>
+      <li class="card">
+        <p class="kicker">Control</p>
+        <h3>No usage data</h3>
+        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="18" width="58" height="28" rx="14" fill="url(#ic)"/><circle cx="46" cy="32" r="10" fill="#fff"/></svg>
+        <p>Silk sends no usage data about you. Search goes to DuckDuckGo and pages load over HTTPS.</p>
+      </li>
+      <li class="card">
+        <p class="kicker">Your way</p>
+        <h3>Pick your look</h3>
+        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="34" height="34" rx="9" fill="#c9b6ff"/><rect x="22" y="22" width="34" height="34" rx="9" fill="url(#ic)"/></svg>
+        <p>Choose a Chrome, Brave, Edge, Safari or Firefox style the first time you open it.</p>
+      </li>
+      <li class="card">
+        <p class="kicker">AI</p>
+        <h3>PortAI built in</h3>
+        <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12h44a5 5 0 015 5v26a5 5 0 01-5 5H30L16 58V48h-6a5 5 0 01-5-5V17a5 5 0 015-5z" fill="url(#ic)"/><circle cx="21" cy="30" r="4" fill="#fff"/><circle cx="32" cy="30" r="4" fill="#fff"/><circle cx="43" cy="30" r="4" fill="#fff"/></svg>
+        <p><a href="https://portai.multiportllc.com/">PortAI</a> sits in the sidebar, ready when you want it.</p>
+      </li>
       </ul>
-    </section>
 
-    <section id="download">
-      <h2>Download</h2>
-      <ul class="cards">
-        <li><h3>macOS</h3><p>For Apple Silicon Macs.</p><span class="button disabled">Coming soon</span></li>
-        <li><h3>Windows</h3><p>For 64-bit Windows.</p><span class="button disabled">Coming soon</span></li>
-      </ul>
-    </section>
+      <section class="switch wrap">
+        <h2>Quick to switch. Easy to settle in.</h2>
+        <ol class="steps">
+          <li><span>01</span>Download Silk</li>
+          <li><span>02</span>Choose your look</li>
+          <li><span>03</span>Add only the extras you want</li>
+        </ol>
+      </section>
+    </div>
 
-    <section id="addons">
-      <h2>Add-ons from Multiport</h2>
-      <p>Silk offers these when you first open it. They're optional.</p>
-      <ul class="cards">
-        <li>
+    <section class="wrap" id="addons">
+      <h2>Make it yours</h2>
+      <p class="lead">Two add-ons from Multiport, offered when you first open Silk. Both are optional.</p>
+      <div class="panels">
+        <article class="panel pale">
           <h3>Hello New Tab</h3>
           <p>A clean new tab page you can customize.</p>
-          <a href="https://addons.mozilla.org/en-US/firefox/addon/hello-new-tab-by-multiport/">View add-on</a>
-        </li>
-        <li>
+          <a class="button violet" href="https://addons.mozilla.org/en-US/firefox/addon/hello-new-tab-by-multiport/">View add-on</a>
+        </article>
+        <article class="panel night">
           <h3>TextBit for browsers</h3>
           <p>Shortens links in one click. It reads the address of the page you're on so it can shorten it.</p>
-          <a href="https://addons.mozilla.org/en-US/firefox/addon/textbit-url/">View add-on</a>
-        </li>
-      </ul>
+          <a class="button gold" href="https://addons.mozilla.org/en-US/firefox/addon/textbit-url/">View add-on</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="download">
+      <div class="big">
+        <img src="mark-light.svg" alt="" width="110" height="102">
+        <h2>Download Silk</h2>
+        <ul class="downloads">
+          <li>macOS (Apple Silicon)<span>Coming soon</span></li>
+          <li>Windows (64-bit)<span>Coming soon</span></li>
+        </ul>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>Silk is built from the open-source code of Mozilla Firefox and isn't affiliated with or endorsed by Mozilla.
-      <a href="https://github.com/multiporttm/firefox">Source code</a></p>
+    <div class="wrap">
+      <p>© 2026 Multiport. This website is licensed under the <a href="LICENSE">Mozilla Public License 2.0</a>.</p>
+      <p>Silk is built from the open-source code of Mozilla Firefox and isn't affiliated with or endorsed by Mozilla. <a href="https://github.com/multiporttm/firefox">Browser source code</a></p>
+    </div>
   </footer>
 </body>
 </html>

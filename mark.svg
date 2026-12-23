@@ -1,0 +1,5 @@
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at https://mozilla.org/MPL/2.0/.
+   - Copyright (c) 2026 Multiport -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 142 776 716"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="170" y1="808" x2="900" y2="192"><stop offset="0" stop-color="#5b2be0"/><stop offset=".55" stop-color="#d6338a"/><stop offset="1" stop-color="#ff7a45"/></linearGradient></defs><path fill="none" stroke="url(#g)" stroke-width="70" stroke-linecap="round" stroke-linejoin="round" d="M400 496L325 433C302 414 285 407 264 407C224 407 200 440 200 490L200 720C200 775 228 808 266 808C295 808 314 793 336 764L724 245C752 208 778 192 808 192C850 192 876 222 876 270L876 740C876 782 850 808 813 808C790 808 772 800 750 782L563 627"/></svg>
