@@ -7,7 +7,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="OnePrivada Silk is a private web browser that blocks ads and trackers, with a built-in AI chat.">
   <title>OnePrivada Silk — a private browser</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
@@ -35,14 +35,10 @@
       <p class="lead">Ads and trackers are blocked from the start, in a browser that looks the way you're used to.</p>
       <a class="button gold" href="#download">Get Silk ↓</a>
 
-      <div class="window" aria-hidden="true">
-        <div class="bar">
-          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="tab on">New Tab</span><span class="tab">PortAI</span>
-        </div>
-        <div class="address"><span></span>Search with DuckDuckGo or enter address</div>
-        <div class="page"><img src="mark.svg" alt="" width="120" height="111"></div>
-      </div>
+      <video class="demo" autoplay muted loop playsinline controls poster="silk-demo.jpg" width="1280" height="800"
+             aria-label="Silk's welcome screen, switching between window looks, and PortAI opening in the sidebar">
+        <source src="silk-demo.mp4" type="video/mp4">
+      </video>
     </section>
   </div>
 
