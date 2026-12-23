@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Silk">
+  <meta name="theme-color" content="#1d0b45">
+  <title>8-Bit Challenge</title>
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css">
+  <script src="sound.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game">
+    <header>
+      <a href="./">← Back</a>
+      <h1>8-Bit Challenge</h1>
+      <button id="sfx-toggle" type="button"></button>
+    </header>
+    <p id="hud">🏁 <b id="dist">0</b>m &nbsp; 🪙 <b id="coins">0</b> &nbsp; 🏆 <b id="hi">0</b></p>
+    <canvas id="c" width="800" height="260"></canvas>
+    <p>Tap to jump. Swipe down to duck. Dodge the pixel obstacles and grab coins.</p>
+  </main>
+</body>
+</html>

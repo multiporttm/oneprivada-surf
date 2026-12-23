@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Silk">
+  <meta name="theme-color" content="#1d0b45">
+  <title>Silk</title>
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <img class="logo" src="../mark-light.svg" alt="" width="72" height="66">
+    <h1>Silk</h1>
+    <form id="go">
+      <input id="address" type="text" inputmode="search" enterkeyhint="go" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Search or enter address" aria-label="Search or enter address">
+    </form>
+
+    <ul class="tiles">
+      <li><a href="https://portai.multiportllc.com/"><span>✨</span>PortAI</a></li>
+      <li><a href="game.html"><span>🕹️</span>8-Bit Challenge</a></li>
+      <li><a href="../"><span>🌐</span>Silk site</a></li>
+    </ul>
+
+    <section id="recent" hidden>
+      <h2>Recent</h2>
+      <ul></ul>
+      <button type="button" id="clear">Clear</button>
+    </section>
+
+    <aside id="install">
+      <h2>Add Silk to your Home Screen</h2>
+      <ol>
+        <li>Open this page in Safari.</li>
+        <li>Tap the <b>Share</b> button.</li>
+        <li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+      </ol>
+    </aside>
+
+    <p class="note">Pages open in Safari's engine. The ad and tracker blocking in Silk for computers isn't part of this app. Searches go to DuckDuckGo.</p>
+  </main>
+</body>
+</html>

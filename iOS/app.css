@@ -1,0 +1,47 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+@font-face { font-family: "LandUI Pro"; font-weight: 400; font-display: swap; src: url("../fonts/landui-pro-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "LandUI Pro"; font-weight: 800; font-display: swap; src: url("../fonts/landui-pro-latin-800-normal.woff2") format("woff2"); }
+
+* { box-sizing: border-box; }
+html { min-height: 100%; background: #1d0b45; }
+body {
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  font: 17px/1.5 "LandUI Pro", system-ui, sans-serif;
+  color: #fff;
+}
+main { max-width: 560px; margin: 0 auto; padding: 40px 20px; text-align: center; }
+main.game { max-width: 800px; }
+[hidden] { display: none !important; }
+.logo { display: block; margin: 0 auto; }
+h1 { margin: 4px 0 24px; font-weight: 800; font-size: 2rem; }
+h2 { font-weight: 800; font-size: 1.1rem; }
+a { color: inherit; }
+ul { padding: 0; list-style: none; }
+
+input {
+  width: 100%;
+  padding: 14px 22px;
+  font: inherit;
+  color: #1d0b45;
+  background: #fff;
+  border: 0;
+  border-radius: 999px;
+}
+
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0; }
+.tiles a { display: block; padding: 16px 6px; font-size: .9rem; text-decoration: none; background: #3a1d7a; border-radius: 20px; }
+.tiles span { display: block; font-size: 1.8rem; }
+
+#recent li { overflow: hidden; padding: 10px 0; white-space: nowrap; text-overflow: ellipsis; border-bottom: 1px solid #3a1d7a; }
+button { padding: 6px 18px; font: inherit; color: inherit; background: none; border: 1px solid #7042e0; border-radius: 999px; }
+
+#install { margin-top: 28px; padding: 4px 22px 14px; text-align: start; background: #7042e0; border-radius: 24px; }
+.note { margin-top: 28px; font-size: .85rem; color: #c9bfe6; }
+
+.game header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.game h1 { margin: 0; font-size: 1.2rem; }
+canvas { width: 100%; background: #1a1a2e; border-radius: 8px; touch-action: none; image-rendering: pixelated; }
