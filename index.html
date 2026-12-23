@@ -7,11 +7,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="OnePrivada Silk is a private web browser that blocks ads and trackers, with a built-in AI chat.">
   <title>OnePrivada Silk — a private browser</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script src="steps.js" defer></script>
 </head>
 <body>
   <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -70,15 +71,19 @@
 
       <section class="switch wrap">
         <h2>Quick to switch. Easy to settle in.</h2>
-        <video class="demo steps-video" autoplay muted loop playsinline controls poster="silk-demo.jpg" width="1280" height="800"
-             aria-label="Silk's welcome screen, switching between window looks, and PortAI opening in the sidebar">
-        <source src="silk-demo.mp4" type="video/mp4">
-      </video>
-        <ol class="steps">
-          <li><span>01</span>Download Silk</li>
-          <li><span>02</span>Choose your look</li>
-          <li><span>03</span>Add only the extras you want</li>
-        </ol>
+        <img class="peek" src="mark-light.svg" alt="" width="150" height="138">
+        <div class="tour">
+          <ol class="steps">
+            <li><button type="button"><span class="num">01</span>Pick the look you already know</button></li>
+            <li><button type="button"><span class="num">02</span>Add only the extras you want</button></li>
+            <li><button type="button"><span class="num">03</span>Ask PortAI without leaving the page</button></li>
+          </ol>
+          <div class="screen">
+            <img class="shot" src="step-look.jpg" width="1000" height="606" alt="The first-run screen offering Chrome, Brave, Edge, Safari or Firefox looks">
+            <img class="shot" src="step-addons.jpg" width="1000" height="606" alt="The first-run screen offering the Hello New Tab and TextBit add-ons">
+            <img class="shot" src="step-portai.jpg" width="1000" height="606" alt="PortAI open in the sidebar beside a web page">
+          </div>
+        </div>
       </section>
     </div>
 

@@ -110,15 +110,6 @@ nav a { text-decoration: none; font-weight: 600; }
   border-radius: 22px 22px 0 0;
 }
 
-.steps-video {
-  max-width: 900px;
-  margin-top: 36px;
-  border: 0;
-  border-radius: 34px;
-}
-
-.steps-video + .steps { margin-top: 16px; }
-
 .dark {
   margin-top: 28px;
   padding-block: 56px 72px;
@@ -147,27 +138,106 @@ nav a { text-decoration: none; font-weight: 600; }
 
 .icon { width: 76px; height: 76px; margin-block: 14px; }
 
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  max-width: 900px;
-  margin: 36px auto 0;
-  padding: 24px;
-  list-style: none;
-  font-weight: 600;
-  background: linear-gradient(160deg, #6d35c9, #3b1580);
-  border-radius: 34px;
+.peek { display: block; margin: 34px auto -34px; }
+
+.tour {
+  position: relative;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 56px 32px 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 0, #9c4be0, #6d32a8 45%, #35125e);
+  border-radius: 56px;
 }
 
-.steps span {
-  display: block;
-  width: 46px;
-  margin: 0 auto 10px;
-  line-height: 46px;
+.steps {
+  display: grid;
+  gap: 30px;
+  width: fit-content;
+  margin: 0 auto 48px;
+  padding: 0;
+  list-style: none;
+  text-align: start;
+}
+
+.steps button {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0;
+  font: inherit;
+  font-size: 1.25rem;
+  color: inherit;
+  text-align: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+@property --progress {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.num {
+  position: relative;
+  flex: none;
+  width: 58px;
+  line-height: 58px;
+  font-weight: 800;
+  text-align: center;
+  background: #4a2180;
+  border-radius: 50%;
+}
+
+.steps [aria-current="step"] .num {
   color: var(--ink);
   background: #fff;
+}
+
+.steps [aria-current="step"] .num::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
   border-radius: 50%;
+  background: conic-gradient(#cdb0e8 var(--progress), transparent 0);
+  mask: radial-gradient(closest-side, transparent 78%, #000 80%);
+  animation: ring 5s linear forwards;
+}
+
+@keyframes ring {
+  to { --progress: 100%; }
+}
+
+.tour:hover .num::before,
+.tour:focus-within .num::before { animation-play-state: paused; }
+
+.screen {
+  display: grid;
+  max-width: 600px;
+  margin-inline: auto;
+  overflow: hidden;
+  background: #fff;
+  border: 8px solid #eee9f5;
+  border-bottom: 0;
+  border-radius: 30px 30px 0 0;
+}
+
+.shot { display: block; width: 100%; height: auto; }
+
+.live .shot {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s, visibility .4s;
+}
+
+.live .shot.current { opacity: 1; visibility: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .steps [aria-current="step"] .num::before { animation: none; }
+  .live .shot { transition: none; }
 }
 
 #addons { padding-block: 96px 40px; }
@@ -204,5 +274,7 @@ footer { padding-block: 30px; color: #cdbdf2; font-size: .9rem; background: #120
 
 @media (max-width: 620px) {
   nav { display: none; }
-  .cards, .steps, .panels { grid-template-columns: 1fr; }
+  .cards, .panels { grid-template-columns: 1fr; }
+  .tour { padding: 40px 20px 0; border-radius: 40px; }
+  .steps button { font-size: 1.05rem; gap: 18px; }
 }
