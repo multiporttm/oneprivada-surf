@@ -1,0 +1,111 @@
+@font-face {
+  font-family: "Silk Inter";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/Inter-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Silk Inter";
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/Inter-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Silk Inter";
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/Inter-Bold.woff2") format("woff2");
+}
+
+:root {
+  --bg: #f7f5ff;
+  --card: #fff;
+  --text: #1b0f42;
+  --muted: #55497a;
+  --line: #e4e1ee;
+  --accent: #5b2be0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15102b;
+    --card: #211a3f;
+    --text: #f3f0ff;
+    --muted: #bdb4de;
+    --line: #362d5c;
+    --accent: #a78bfa;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Silk Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a { color: var(--accent); }
+
+header, main, footer {
+  max-width: 960px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+header, nav, .brand {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+header { justify-content: space-between; gap: 12px; padding-block: 16px; }
+
+nav { gap: 18px; }
+
+.brand { gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; }
+
+section { padding-block: 40px; text-align: center; }
+
+h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.15; margin: 20px 0 12px; }
+
+.button {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5b2be0, #b02c96);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button.small { padding: 6px 16px; }
+
+.button.disabled {
+  background: var(--line);
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.cards li {
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.cards h3 { margin-top: 0; }
+
+footer { padding-block: 32px; color: var(--muted); font-size: .9rem; text-align: center; }
