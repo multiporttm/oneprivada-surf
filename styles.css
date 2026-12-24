@@ -264,6 +264,8 @@ nav a { text-decoration: none; font-weight: 600; }
 
 .downloads li { display: flex; flex-direction: column; min-width: 230px; padding: 16px 22px; font-weight: 600; background: rgb(255 255 255 / .14); border-radius: 18px; }
 
+.downloads a { color: inherit; }
+
 .downloads span { font-weight: 400; opacity: .8; }
 
 footer { padding-block: 30px; color: #cdbdf2; font-size: .9rem; background: #12062e; }
