@@ -22,7 +22,9 @@ h2 { font-weight: 800; font-size: 1.1rem; }
 a { color: inherit; }
 ul { padding: 0; list-style: none; }
 
-#account { margin-top: 28px; }
+nav { display: flex; justify-content: center; gap: 8px; padding: 10px; background: #2b1463; }
+nav button[aria-pressed="true"] { background: #7042e0; }
+#account h2 { margin-top: 0; }
 #account input, #account textarea { margin-bottom: 10px; }
 .picture { display: inline-block; margin-bottom: 10px; padding: 6px 18px; cursor: pointer; border: 1px solid #7042e0; border-radius: 999px; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }

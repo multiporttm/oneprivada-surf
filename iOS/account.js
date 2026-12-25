@@ -199,4 +199,13 @@ $("delete").addEventListener("click", () => {
   });
 });
 
+for (const tab of document.querySelectorAll("nav button")) {
+  tab.addEventListener("click", () => {
+    for (const other of document.querySelectorAll("nav button")) {
+      other.setAttribute("aria-pressed", other == tab);
+      $(other.dataset.view).hidden = other != tab;
+    }
+  });
+}
+
 store("readonly", s => s.get("me")).then(show, () => show(null));
