@@ -36,7 +36,7 @@ async function derive(username, password) {
   return {
     authKey: [...bits.slice(0, 32)].map(b => b.toString(16).padStart(2, "0")).join(""),
     key: await crypto.subtle.importKey(
-      "raw", bits.slice(32), "AES-GCM", false, ["encrypt"]
+      "raw", bits.slice(32), "AES-GCM", false, ["encrypt", "decrypt"]
     ),
   };
 }
@@ -199,26 +199,71 @@ $("delete").addEventListener("click", () => {
   });
 });
 
-function showMenu(open) {
-  $("views").hidden = !open;
-  $("menu").setAttribute("aria-expanded", open);
+const unbase64 = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
+
+async function readTabs({ data, updated }) {
+  const bytes = unbase64(data);
+  const plain = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: bytes.subarray(0, 12) },
+    account.key,
+    bytes.subarray(12)
+  );
+  return { ...JSON.parse(new TextDecoder().decode(plain)), updated };
 }
 
-$("menu").addEventListener("click", () => showMenu($("views").hidden));
-document.addEventListener("click", event => {
-  if (!event.target.closest("header")) {
-    showMenu(false);
+function listDevice({ device, tabs, updated }) {
+  const section = document.createElement("section");
+  const heading = document.createElement("h2");
+  heading.textContent = `${device} · ${new Date(updated).toLocaleString()}`;
+  const list = document.createElement("ul");
+  for (const { title, url } of tabs) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = title || url;
+    button.addEventListener("click", () => visit(url));
+    item.append(button);
+    list.append(item);
   }
-});
-
-for (const item of $("views").children) {
-  item.addEventListener("click", () => {
-    for (const other of $("views").children) {
-      other.toggleAttribute("aria-current", other == item);
-      $(other.dataset.view).hidden = other != item;
-    }
-    showMenu(false);
-  });
+  section.append(heading, list);
+  return section;
 }
 
-store("readonly", s => s.get("me")).then(show, () => show(null));
+async function showSynced() {
+  const status = $("synced-status");
+  $("synced-sign-in").hidden = !!account;
+  $("devices").replaceChildren();
+  window.silkComputerTabs = [];
+  if (!account) {
+    status.textContent = "Sign in to see the tabs open in Silk on your computer.";
+    return;
+  }
+  status.textContent = "Loading…";
+  try {
+    const response = await fetch("../api/tabs", {
+      headers: { Authorization: "Bearer " + account.token },
+    });
+    if (response.status == 401) {
+      await forget();
+      return showSynced();
+    }
+    const { devices } = await response.json();
+    const read = await Promise.all(devices.map(readTabs));
+    $("devices").replaceChildren(...read.map(listDevice));
+    window.silkComputerTabs = read.flatMap(d =>
+      d.tabs.map(t => ({ ...t, from: d.device }))
+    );
+    status.textContent = read.length
+      ? ""
+      : "No tabs yet. Keep Silk open and signed in on your computer.";
+  } catch (error) {
+    // A sign-in from before synced tabs has a key that can't read them.
+    status.textContent =
+      error.name == "InvalidAccessError"
+        ? "Sign out and in again to see your computer's tabs."
+        : "Couldn't load the tabs. Check your connection.";
+  }
+}
+
+const restored = store("readonly", s => s.get("me")).then(show, () => show(null));
+document.addEventListener("silk-synced", () => restored.then(showSynced));

@@ -11,6 +11,8 @@ const CLIP_MS = 20 * 60 * 1000;
 // 10 MB picture.
 const PART = 1000000;
 const MAX_CLIP = 14000000;
+const MAX_TABS = 200000;
+const TABS_MS = 30 * 24 * 3600 * 1000;
 
 const reply = (body, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -54,8 +56,25 @@ export async function onRequest({ request, env }) {
   const url = new URL(request.url);
   const route = `${request.method} ${url.pathname}`;
 
+  // Search suggestions, fetched here so DuckDuckGo doesn't see the phone's
+  // address. Nothing is stored.
+  if (route == "GET /api/suggest") {
+    const q = (url.searchParams.get("q") || "").slice(0, 100);
+    if (!q) {
+      return reply([]);
+    }
+    const response = await fetch(
+      "https://duckduckgo.com/ac/?type=list&q=" + encodeURIComponent(q)
+    );
+    const [, words] = response.ok ? await response.json() : [q, []];
+    return reply(words.slice(0, 8));
+  }
+
   let body = {};
-  if (request.method == "POST" && url.pathname != "/api/clip") {
+  if (
+    request.method == "POST" &&
+    !["/api/clip", "/api/tabs"].includes(url.pathname)
+  ) {
     const text = await request.text();
     if (text.length > 1000) {
       return fail("too-large", 413);
@@ -173,6 +192,45 @@ export async function onRequest({ request, env }) {
         headers: { "Cache-Control": "no-store", "X-Clip-Seq": clip.seq },
       });
     }
+    case "POST /api/tabs": {
+      const device = url.searchParams.get("device");
+      if (!/^[0-9a-f]{16}$/.test(device)) {
+        return fail("bad-request", 400);
+      }
+      const data = await request.text();
+      if (data.length > MAX_TABS) {
+        return fail("too-large", 413);
+      }
+      // An empty body stops sharing this computer's tabs.
+      await (
+        data
+          ? db
+              .prepare(
+                `INSERT INTO tabs VALUES (?1, ?2, ?3, ?4)
+                 ON CONFLICT (user_id, device) DO UPDATE SET
+                   data = ?3, updated = ?4`
+              )
+              .bind(userId, device, data, Date.now())
+          : db
+              .prepare("DELETE FROM tabs WHERE user_id = ? AND device = ?")
+              .bind(userId, device)
+      ).run();
+      return reply({});
+    }
+    case "GET /api/tabs": {
+      await db
+        .prepare("DELETE FROM tabs WHERE updated < ?")
+        .bind(Date.now() - TABS_MS)
+        .run();
+      const { results } = await db
+        .prepare(
+          `SELECT data, updated FROM tabs WHERE user_id = ?
+           ORDER BY updated DESC LIMIT 10`
+        )
+        .bind(userId)
+        .all();
+      return reply({ devices: results });
+    }
     case "POST /api/logout":
       await db
         .prepare("DELETE FROM sessions WHERE token_hash = ?")
@@ -181,7 +239,7 @@ export async function onRequest({ request, env }) {
       return reply({});
     case "POST /api/delete":
       await db.batch(
-        ["clips", "clip_parts", "sessions"]
+        ["clips", "clip_parts", "tabs", "sessions"]
           .map(t => db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(userId))
           .concat(db.prepare("DELETE FROM users WHERE id = ?").bind(userId))
       );

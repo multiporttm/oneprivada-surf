@@ -21,6 +21,13 @@ CREATE TABLE IF NOT EXISTS clip_parts (
   data TEXT NOT NULL,
   PRIMARY KEY (user_id, n)
 );
+CREATE TABLE IF NOT EXISTS tabs (
+  user_id INTEGER NOT NULL,
+  device TEXT NOT NULL,
+  data TEXT NOT NULL,
+  updated INTEGER NOT NULL,
+  PRIMARY KEY (user_id, device)
+);
 CREATE TABLE IF NOT EXISTS attempts (
   key TEXT PRIMARY KEY,
   count INTEGER NOT NULL,
