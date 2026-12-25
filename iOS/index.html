@@ -39,13 +39,14 @@
       </form>
       <form id="send" hidden>
         <p>Signed in as <b id="who"></b></p>
-        <textarea id="clip" rows="4" maxlength="50000" placeholder="Paste here" aria-label="Text to send"></textarea>
+        <textarea id="clip" rows="4" maxlength="50000" placeholder="Paste text or a picture here" aria-label="Text or picture to send"></textarea>
+        <label class="picture">Send a picture<input id="picture" type="file" accept="image/*" hidden></label>
         <div class="actions">
           <button type="submit">Send to computer</button>
           <button type="button" id="sign-out">Sign out</button>
           <button type="button" id="delete">Delete account</button>
         </div>
-        <p class="note">In Silk on your computer, open com.silk/login and sign in with the same account. The text is copied to that computer's clipboard. It's encrypted on this device first.</p>
+        <p class="note">In Silk on your computer, open com.silk/login and sign in with the same account. What you send is copied to that computer's clipboard. It's encrypted on this device first.</p>
       </form>
       <p id="status" role="status"></p>
     </section>

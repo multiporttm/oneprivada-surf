@@ -4,15 +4,15 @@
 
 const $ = id => document.getElementById(id);
 const bytes = new TextEncoder();
-const base64 = buffer =>
-  btoa(Array.from(new Uint8Array(buffer), b => String.fromCharCode(b)).join(""));
+const MAX_BYTES = 10 * 1000 * 1000;
+const KEPT_TYPES = ["image/png", "image/jpeg", "image/gif", "image/webp"];
 
 const ERRORS = {
   "name-taken": "That username is taken.",
   "wrong-login": "Wrong username or password.",
   "try-later": "Too many tries. Wait a while, then try again.",
   "signed-out": "You were signed out. Sign in again.",
-  "too-large": "That text is too long.",
+  "too-large": "That's too big. The limit is 10 MB.",
 };
 
 // The first half of the derived bits signs in; the second half never leaves
@@ -57,13 +57,14 @@ function store(mode, run) {
 }
 
 async function api(path, body, token) {
+  const isText = typeof body == "string";
   const response = await fetch("../api/" + path, {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
+      "Content-Type": isText ? "text/plain" : "application/json",
       ...(token && { Authorization: "Bearer " + token }),
     },
-    body: JSON.stringify(body),
+    body: isText ? body : JSON.stringify(body),
   });
   const result = await response.json();
   if (!response.ok) {
@@ -113,6 +114,39 @@ $("sign-in").addEventListener("submit", event => {
   });
 });
 
+// Sends the type and the bytes together, encrypted, as base64 of iv + data.
+async function send(type, content) {
+  const plain = new Blob([type + "\n", content]);
+  if (plain.size > MAX_BYTES) {
+    throw new Error("too-large");
+  }
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv }, account.key, await plain.arrayBuffer()
+  );
+  const url = await new Promise(resolve => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.readAsDataURL(new Blob([iv, data]));
+  });
+  await api("clip", url.slice(url.indexOf(",") + 1), account.token);
+  return "Sent. It waits 20 minutes for your computer.";
+}
+
+// Computers take PNG, JPEG, GIF and WebP; anything else becomes a PNG.
+async function sendImage(file) {
+  if (KEPT_TYPES.includes(file.type)) {
+    return send(file.type, file);
+  }
+  const bitmap = await createImageBitmap(file);
+  const canvas = document.createElement("canvas");
+  canvas.width = bitmap.width;
+  canvas.height = bitmap.height;
+  canvas.getContext("2d").drawImage(bitmap, 0, 0);
+  const png = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+  return send("image/png", png);
+}
+
 $("send").addEventListener("submit", event => {
   event.preventDefault();
   attempt(async () => {
@@ -120,14 +154,31 @@ $("send").addEventListener("submit", event => {
     if (!text) {
       return "Paste something first.";
     }
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const data = await crypto.subtle.encrypt(
-      { name: "AES-GCM", iv }, account.key, bytes.encode(text)
-    );
-    await api("clip", { iv: base64(iv), data: base64(data) }, account.token);
+    const result = await send("text/plain", text);
     $("clip").value = "";
-    return "Sent. It waits 10 minutes for your computer.";
+    return result;
   });
+});
+
+$("clip").addEventListener("paste", event => {
+  const file = [...event.clipboardData.files].find(f =>
+    f.type.startsWith("image/")
+  );
+  if (file) {
+    event.preventDefault();
+    attempt(() => sendImage(file));
+  }
+});
+
+$("picture").addEventListener("change", () => {
+  const [file] = $("picture").files;
+  if (file) {
+    attempt(async () => {
+      const result = await sendImage(file);
+      $("picture").value = "";
+      return result;
+    });
+  }
 });
 
 $("sign-out").addEventListener("click", () => {

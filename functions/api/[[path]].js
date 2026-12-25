@@ -6,8 +6,11 @@
 // encrypted on the device with a key this server never receives.
 
 const SESSION_MS = 90 * 24 * 3600 * 1000;
-const CLIP_MS = 10 * 60 * 1000;
-const MAX_CLIP = 140000;
+const CLIP_MS = 20 * 60 * 1000;
+// A clip is base64 text, stored in rows of this size. The largest holds a
+// 10 MB picture.
+const PART = 1000000;
+const MAX_CLIP = 14000000;
 
 const reply = (body, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -52,9 +55,9 @@ export async function onRequest({ request, env }) {
   const route = `${request.method} ${url.pathname}`;
 
   let body = {};
-  if (request.method == "POST") {
+  if (request.method == "POST" && url.pathname != "/api/clip") {
     const text = await request.text();
-    if (text.length > MAX_CLIP + 1000) {
+    if (text.length > 1000) {
       return fail("too-large", 413);
     }
     try {
@@ -113,36 +116,62 @@ export async function onRequest({ request, env }) {
 
   switch (route) {
     case "POST /api/clip": {
-      const { iv, data } = body;
-      if (typeof iv != "string" || iv.length > 24 || typeof data != "string") {
+      if (Number(request.headers.get("Content-Length")) > MAX_CLIP) {
+        return fail("too-large", 413);
+      }
+      const data = await request.text();
+      if (!data) {
         return fail("bad-request", 400);
       }
       if (data.length > MAX_CLIP) {
         return fail("too-large", 413);
       }
       const now = Date.now();
-      await db
-        .prepare(
-          `INSERT INTO clips VALUES (?1, ?2, ?3, ?4, ?2)
-           ON CONFLICT (user_id) DO UPDATE SET
-             seq = max(seq + 1, ?2), iv = ?3, data = ?4, created = ?2`
-        )
-        .bind(userId, now, iv, data)
-        .run();
+      const statements = [
+        db.prepare("DELETE FROM clip_parts WHERE user_id = ?").bind(userId),
+        db
+          .prepare(
+            `INSERT INTO clips VALUES (?1, ?2, ?2)
+             ON CONFLICT (user_id) DO UPDATE SET
+               seq = max(seq + 1, ?2), created = ?2`
+          )
+          .bind(userId, now),
+      ];
+      for (let n = 0; n * PART < data.length; n++) {
+        statements.push(
+          db
+            .prepare("INSERT INTO clip_parts VALUES (?, ?, ?)")
+            .bind(userId, n, data.slice(n * PART, (n + 1) * PART))
+        );
+      }
+      await db.batch(statements);
       return reply({});
     }
     case "GET /api/clip": {
-      await db
-        .prepare("DELETE FROM clips WHERE created < ?")
-        .bind(Date.now() - CLIP_MS)
-        .run();
+      const expired = Date.now() - CLIP_MS;
+      await db.batch([
+        db
+          .prepare(
+            `DELETE FROM clip_parts WHERE user_id IN
+               (SELECT user_id FROM clips WHERE created < ?)`
+          )
+          .bind(expired),
+        db.prepare("DELETE FROM clips WHERE created < ?").bind(expired),
+      ]);
       const clip = await db
-        .prepare(
-          "SELECT seq, iv, data FROM clips WHERE user_id = ? AND seq > ?"
-        )
+        .prepare("SELECT seq FROM clips WHERE user_id = ? AND seq > ?")
         .bind(userId, Number(url.searchParams.get("after")) || 0)
         .first();
-      return reply({ clip, now: Date.now() });
+      if (!clip) {
+        return new Response(null, { status: 204 });
+      }
+      const { results } = await db
+        .prepare("SELECT data FROM clip_parts WHERE user_id = ? ORDER BY n")
+        .bind(userId)
+        .all();
+      return new Response(results.map(part => part.data).join(""), {
+        headers: { "Cache-Control": "no-store", "X-Clip-Seq": clip.seq },
+      });
     }
     case "POST /api/logout":
       await db
@@ -152,7 +181,7 @@ export async function onRequest({ request, env }) {
       return reply({});
     case "POST /api/delete":
       await db.batch(
-        ["clips", "sessions"]
+        ["clips", "clip_parts", "sessions"]
           .map(t => db.prepare(`DELETE FROM ${t} WHERE user_id = ?`).bind(userId))
           .concat(db.prepare("DELETE FROM users WHERE id = ?").bind(userId))
       );
