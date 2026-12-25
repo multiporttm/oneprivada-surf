@@ -24,6 +24,9 @@ const TITLES = {
 };
 const VIEWS = { send: "account" };
 const SEARCH = "https://duckduckgo.com/?q=";
+const ANDROID = document.body.dataset.platform == "android";
+// This script and the game are shared with /AndroidApp/.
+const GAME = new URL("game.html", document.currentScript.src).href;
 
 const newTab = (entry = { view: "home" }) => ({ history: [entry], index: 0 });
 const state = load("silk-tabs", { active: 0, list: [newTab()] });
@@ -134,7 +137,7 @@ function render() {
   const frame = document.querySelector("#game iframe");
   if (entry.view == "game") {
     if (!frame.getAttribute("src")) {
-      frame.src = "game.html";
+      frame.src = GAME;
     }
   } else {
     frame.removeAttribute("src");
@@ -152,6 +155,10 @@ function go(entry) {
   const each = tab();
   each.history = [...each.history.slice(0, each.index + 1), entry].slice(-20);
   each.index = each.history.length - 1;
+  // Gives Android's back button something to go back through.
+  if (ANDROID) {
+    history.pushState(null, "");
+  }
   render();
 }
 
@@ -297,10 +304,37 @@ document.addEventListener("click", event => {
   }
 });
 
-byId("install").hidden =
-  navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+function installed() {
+  return (
+    navigator.standalone || matchMedia("(display-mode: standalone)").matches
+  );
+}
+byId("install").hidden = installed();
 
 setLook(load("silk-look", "firefox"));
+if (ANDROID) {
+  addEventListener("popstate", () => {
+    showMenu(false);
+    showSuggestions([]);
+    if (tab().index) {
+      tab().index--;
+      render();
+    }
+  });
+
+  // Chrome offers its own install prompt, shown from our button.
+  let prompt;
+  addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    prompt = event;
+    document.querySelector(".install-now").hidden = false;
+  });
+  document.querySelector(".install-now").addEventListener("click", async () => {
+    await prompt.prompt();
+    welcomeStep("account");
+  });
+}
+
 // The first visit is welcomed, asked for a look, then offered an account.
 function welcomeStep(name) {
   for (const section of document.querySelectorAll("#welcome section")) {
@@ -315,7 +349,7 @@ byId("welcome").addEventListener("click", event => {
   } else if (pick) {
     setLook(pick);
     save("silk-look", pick);
-    welcomeStep("account");
+    welcomeStep(installed() ? "account" : "install");
   } else if (done) {
     byId("welcome").hidden = true;
     save("silk-welcomed", true);

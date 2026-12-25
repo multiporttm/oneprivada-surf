@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at https://mozilla.org/MPL/2.0/. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d0b45">
+  <title>Silk</title>
+  <link rel="icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="../iOS/app.css">
+  <script src="../iOS/app.js" defer></script>
+  <script src="../iOS/account.js" defer></script>
+</head>
+<body data-look="firefox" data-platform="android">
+  <div id="welcome" role="dialog" aria-modal="true" aria-label="Welcome to Silk" hidden>
+    <section data-step="hello">
+      <img src="../mark-light.svg" alt="" width="132" height="122">
+      <h1>Welcome to Silk</h1>
+      <p>A private browser from OnePrivada.</p>
+      <p>Searches go to DuckDuckGo.</p>
+      <p>Send text and pictures to your computer, and see its open tabs here.</p>
+      <button type="button" class="primary" data-next="look">Get started</button>
+    </section>
+    <section data-step="look" hidden>
+      <h1>Pick your look</h1>
+      <p>You can change it later from the menu.</p>
+      <div class="choices">
+        <button type="button" data-pick="chrome">Chrome look</button>
+        <button type="button" data-pick="brave">Brave look</button>
+        <button type="button" data-pick="edge">Edge look</button>
+        <button type="button" data-pick="safari">Safari look</button>
+        <button type="button" data-pick="firefox">Firefox look</button>
+      </div>
+    </section>
+    <section data-step="install" hidden>
+      <h1>Install Silk</h1>
+      <p>It then opens like an app.</p>
+      <ol>
+        <li>Open this page in Chrome.</li>
+        <li>Tap the <b>⋮</b> menu.</li>
+        <li>Tap <b>Add to Home screen</b>, then <b>Install</b>.</li>
+      </ol>
+      <button type="button" class="primary install-now" hidden>Install now</button>
+      <button type="button" data-next="account">Continue</button>
+    </section>
+    <section data-step="account" hidden>
+      <h1>Connect your computer</h1>
+      <ul>
+        <li><b>Copy here, paste there.</b> Send a link, some text or a photo to your computer's clipboard, without messaging yourself.</li>
+        <li><b>Pick up where you left off.</b> See the tabs open on your computer and open them here.</li>
+        <li><b>Private.</b> It's encrypted on your devices, and no email is needed.</li>
+      </ul>
+      <button type="button" class="primary" data-done="send">Sign in or create account</button>
+      <button type="button" data-done="home">Not now</button>
+    </section>
+  </div>
+  <div id="strip">
+    <div id="tabs" role="tablist" aria-label="Tabs"></div>
+    <button type="button" id="new-tab" aria-label="New tab">+</button>
+  </div>
+  <div id="toolbar">
+    <button type="button" id="back" aria-label="Back">‹</button>
+    <button type="button" id="forward" aria-label="Forward">›</button>
+    <button type="button" id="reload" aria-label="Reload">↻</button>
+    <form id="go">
+      <input id="address" type="text" inputmode="search" enterkeyhint="go" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Search or enter address" aria-label="Search or enter address">
+      <ul id="suggestions" hidden></ul>
+    </form>
+    <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="views">☰</button>
+    <nav id="views" hidden>
+      <button type="button" data-open="new">New tab</button>
+      <button type="button" data-open="send">Send to computer</button>
+      <button type="button" data-open="synced">Computer tabs</button>
+      <button type="button" data-open="game">8-Bit Challenge</button>
+      <button type="button" data-open="looks">Browser look</button>
+    </nav>
+  </div>
+
+  <main>
+    <section id="home" class="view">
+      <img class="logo" src="../mark-light.svg" alt="" width="72" height="66">
+      <h1>Silk</h1>
+      <ul class="tiles">
+        <li><a href="https://portai.multiportllc.com/"><span>✨</span>PortAI</a></li>
+        <li><button type="button" data-open="game"><span>🕹️</span>8-Bit Challenge</button></li>
+        <li><a href="../"><span>🌐</span>Silk site</a></li>
+      </ul>
+      <section id="recent" hidden>
+        <h2>Recent</h2>
+        <ul></ul>
+        <button type="button" id="clear">Clear</button>
+      </section>
+      <aside id="install">
+        <h2>Install Silk</h2>
+        <ol>
+          <li>Open this page in Chrome.</li>
+          <li>Tap the <b>⋮</b> menu.</li>
+          <li>Tap <b>Add to Home screen</b>, then <b>Install</b>.</li>
+        </ol>
+      </aside>
+      <p class="note">Websites open in your browser's view. The ad and tracker blocking in Silk for computers isn't part of this app. Searches and suggestions come from DuckDuckGo.</p>
+    </section>
+
+    <section id="account" class="view" hidden>
+      <h2>Send to your computer</h2>
+      <form id="sign-in">
+        <input id="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Username" aria-label="Username" required pattern="[A-Za-z0-9._\-]{3,32}">
+        <input id="password" type="password" autocomplete="current-password" placeholder="Password (10 or more characters)" aria-label="Password" required minlength="10">
+        <div class="actions">
+          <button type="submit" value="login">Sign in</button>
+          <button type="submit" value="signup">Create account</button>
+        </div>
+        <p class="note">No email needed. A forgotten password can't be reset.</p>
+      </form>
+      <form id="send" hidden>
+        <p>Signed in as <b id="who"></b></p>
+        <textarea id="clip" rows="4" maxlength="50000" placeholder="Paste text or a picture here" aria-label="Text or picture to send"></textarea>
+        <label class="picture">Send a picture<input id="picture" type="file" accept="image/*" hidden></label>
+        <div class="actions">
+          <button type="submit">Send to computer</button>
+          <button type="button" id="sign-out">Sign out</button>
+          <button type="button" id="delete">Delete account</button>
+        </div>
+        <p class="note">In Silk on your computer, open com.silk/login and sign in with the same account. What you send is copied to that computer's clipboard. It's encrypted on this device first.</p>
+      </form>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section id="synced" class="view" hidden>
+      <h2>Tabs on your computer</h2>
+      <p id="synced-status" role="status"></p>
+      <div id="devices"></div>
+      <button type="button" data-open="send" id="synced-sign-in" hidden>Sign in</button>
+    </section>
+
+    <section id="page" class="view" hidden>
+      <h2 id="page-host"></h2>
+      <p id="page-url"></p>
+      <button type="button" id="visit">Open page</button>
+    </section>
+
+    <section id="game" class="view" hidden>
+      <iframe title="8-Bit Challenge"></iframe>
+    </section>
+
+    <section id="looks" class="view" hidden>
+      <h2>Pick your look</h2>
+      <div class="choices">
+        <button type="button" data-look="chrome">Chrome look</button>
+        <button type="button" data-look="brave">Brave look</button>
+        <button type="button" data-look="edge">Edge look</button>
+        <button type="button" data-look="safari">Safari look</button>
+        <button type="button" data-look="firefox">Firefox look</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
