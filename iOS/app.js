@@ -301,10 +301,27 @@ byId("install").hidden =
   navigator.standalone || matchMedia("(display-mode: standalone)").matches;
 
 setLook(load("silk-look", "firefox"));
-// The first visit asks which look to use.
-if (!load("silk-look", null)) {
-  tab().history = [{ view: "looks" }];
-  tab().index = 0;
+// The first visit is welcomed, asked for a look, then offered an account.
+function welcomeStep(name) {
+  for (const section of document.querySelectorAll("#welcome section")) {
+    section.hidden = section.dataset.step != name;
+  }
 }
+
+byId("welcome").addEventListener("click", event => {
+  const { next, pick, done } = event.target.closest("button")?.dataset ?? {};
+  if (next) {
+    welcomeStep(next);
+  } else if (pick) {
+    setLook(pick);
+    save("silk-look", pick);
+    welcomeStep("account");
+  } else if (done) {
+    byId("welcome").hidden = true;
+    save("silk-welcomed", true);
+    go({ view: done });
+  }
+});
+byId("welcome").hidden = load("silk-welcomed", false);
 // account.js loads after this and answers the synced tabs event.
 addEventListener("DOMContentLoaded", render);

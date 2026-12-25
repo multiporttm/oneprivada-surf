@@ -19,6 +19,33 @@
   <script src="account.js" defer></script>
 </head>
 <body data-look="firefox">
+  <div id="welcome" role="dialog" aria-modal="true" aria-label="Welcome to Silk" hidden>
+    <section data-step="hello">
+      <img src="../mark-light.svg" alt="" width="132" height="122">
+      <h1>Welcome to Silk</h1>
+      <p>A private browser from OnePrivada.</p>
+      <p>Searches go to DuckDuckGo.</p>
+      <p>Send text and pictures to your computer, and see its open tabs here.</p>
+      <button type="button" class="primary" data-next="look">Get started</button>
+    </section>
+    <section data-step="look" hidden>
+      <h1>Pick your look</h1>
+      <p>You can change it later from the menu.</p>
+      <div class="choices">
+        <button type="button" data-pick="chrome">Chrome look</button>
+        <button type="button" data-pick="brave">Brave look</button>
+        <button type="button" data-pick="edge">Edge look</button>
+        <button type="button" data-pick="safari">Safari look</button>
+        <button type="button" data-pick="firefox">Firefox look</button>
+      </div>
+    </section>
+    <section data-step="account" hidden>
+      <h1>Connect your computer</h1>
+      <p>One account for your phone and Silk on your computer. No email needed.</p>
+      <button type="button" class="primary" data-done="send">Sign in or create account</button>
+      <button type="button" data-done="home">Not now</button>
+    </section>
+  </div>
   <div id="strip">
     <div id="tabs" role="tablist" aria-label="Tabs"></div>
     <button type="button" id="new-tab" aria-label="New tab">+</button>
