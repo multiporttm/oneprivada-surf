@@ -19,10 +19,13 @@
   <script src="account.js" defer></script>
 </head>
 <body>
-  <nav>
-    <button type="button" data-view="home" aria-pressed="true">Home</button>
-    <button type="button" data-view="account" aria-pressed="false">Send to computer</button>
-  </nav>
+  <header>
+    <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="views">☰</button>
+    <nav id="views" hidden>
+      <button type="button" data-view="home" aria-current="page">Home</button>
+      <button type="button" data-view="account">Send to computer</button>
+    </nav>
+  </header>
   <main>
     <img class="logo" src="../mark-light.svg" alt="" width="72" height="66">
     <h1>Silk</h1>

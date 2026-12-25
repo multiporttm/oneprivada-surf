@@ -199,12 +199,25 @@ $("delete").addEventListener("click", () => {
   });
 });
 
-for (const tab of document.querySelectorAll("nav button")) {
-  tab.addEventListener("click", () => {
-    for (const other of document.querySelectorAll("nav button")) {
-      other.setAttribute("aria-pressed", other == tab);
-      $(other.dataset.view).hidden = other != tab;
+function showMenu(open) {
+  $("views").hidden = !open;
+  $("menu").setAttribute("aria-expanded", open);
+}
+
+$("menu").addEventListener("click", () => showMenu($("views").hidden));
+document.addEventListener("click", event => {
+  if (!event.target.closest("header")) {
+    showMenu(false);
+  }
+});
+
+for (const item of $("views").children) {
+  item.addEventListener("click", () => {
+    for (const other of $("views").children) {
+      other.toggleAttribute("aria-current", other == item);
+      $(other.dataset.view).hidden = other != item;
     }
+    showMenu(false);
   });
 }
 
