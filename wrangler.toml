@@ -1,0 +1,8 @@
+name = "silk-browser"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "silk-accounts"
+database_id = "726400ab-c1f9-4955-b363-13d3cb7421e1"

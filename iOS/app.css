@@ -22,7 +22,12 @@ h2 { font-weight: 800; font-size: 1.1rem; }
 a { color: inherit; }
 ul { padding: 0; list-style: none; }
 
-input {
+#account { margin-top: 28px; }
+#account input, #account textarea { margin-bottom: 10px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+input,
+textarea {
   width: 100%;
   padding: 14px 22px;
   font: inherit;
@@ -31,6 +36,7 @@ input {
   border: 0;
   border-radius: 999px;
 }
+textarea { border-radius: 20px; }
 
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0; }
 .tiles a { display: block; padding: 16px 6px; font-size: .9rem; text-decoration: none; background: #3a1d7a; border-radius: 20px; }

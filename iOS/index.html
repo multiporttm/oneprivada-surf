@@ -5,7 +5,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,6 +16,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="app.css">
   <script src="app.js" defer></script>
+  <script src="account.js" defer></script>
 </head>
 <body>
   <main>
@@ -24,6 +25,30 @@
     <form id="go">
       <input id="address" type="text" inputmode="search" enterkeyhint="go" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Search or enter address" aria-label="Search or enter address">
     </form>
+
+    <section id="account">
+      <h2>Send to your computer</h2>
+      <form id="sign-in">
+        <input id="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Username" aria-label="Username" required pattern="[A-Za-z0-9._\-]{3,32}">
+        <input id="password" type="password" autocomplete="current-password" placeholder="Password (10 or more characters)" aria-label="Password" required minlength="10">
+        <div class="actions">
+          <button type="submit" value="login">Sign in</button>
+          <button type="submit" value="signup">Create account</button>
+        </div>
+        <p class="note">No email needed. A forgotten password can't be reset.</p>
+      </form>
+      <form id="send" hidden>
+        <p>Signed in as <b id="who"></b></p>
+        <textarea id="clip" rows="4" maxlength="50000" placeholder="Paste here" aria-label="Text to send"></textarea>
+        <div class="actions">
+          <button type="submit">Send to computer</button>
+          <button type="button" id="sign-out">Sign out</button>
+          <button type="button" id="delete">Delete account</button>
+        </div>
+        <p class="note">In Silk on your computer, open com.silk/login and sign in with the same account. The text is copied to that computer's clipboard. It's encrypted on this device first.</p>
+      </form>
+      <p id="status" role="status"></p>
+    </section>
 
     <ul class="tiles">
       <li><a href="https://portai.multiportllc.com/"><span>✨</span>PortAI</a></li>

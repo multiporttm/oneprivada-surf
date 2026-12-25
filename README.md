@@ -1,7 +1,9 @@
 # oneprivada-surf
 
 Home and download page for the OnePrivada Silk browser. It is a static site
-with no build step and no scripts: serve the repository root.
+with no build step: serve the repository root. `functions/` holds the Silk account
+server, which keeps accounts in the D1 database named in `wrangler.toml` (tables
+in `functions/schema.sql`).
 
 The browser's source is at https://github.com/multiporttm/SilkBrowser.
 
