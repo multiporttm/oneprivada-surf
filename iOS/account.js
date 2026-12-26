@@ -96,7 +96,7 @@ async function attempt(run) {
       await forget();
     }
     $("status").textContent =
-      ERRORS[error.message] || "Couldn't reach Silk. Check your connection.";
+      ERRORS[error.message] || "Couldn't reach Surf. Check your connection.";
   }
 }
 
@@ -189,7 +189,7 @@ $("sign-out").addEventListener("click", () => {
 });
 
 $("delete").addEventListener("click", () => {
-  if (!confirm("Delete your Silk account?")) {
+  if (!confirm("Delete your Surf account?")) {
     return;
   }
   attempt(async () => {
@@ -235,7 +235,7 @@ async function showSynced() {
   $("devices").replaceChildren();
   window.silkComputerTabs = [];
   if (!account) {
-    status.textContent = "Sign in to see the tabs open in Silk on your computer.";
+    status.textContent = "Sign in to see the tabs open in Surf on your computer.";
     return;
   }
   status.textContent = "Loading…";
@@ -255,7 +255,7 @@ async function showSynced() {
     );
     status.textContent = read.length
       ? ""
-      : "No tabs yet. Keep Silk open and signed in on your computer.";
+      : "No tabs yet. Keep Surf open and signed in on your computer.";
   } catch (error) {
     // A sign-in from before synced tabs has a key that can't read them.
     status.textContent =

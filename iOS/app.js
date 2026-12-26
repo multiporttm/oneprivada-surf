@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-// A browser's tabs, address bar and menu. Silk's own pages show inside it;
+// A browser's tabs, address bar and menu. Surf's own pages show inside it;
 // other websites can't be framed, so they open in the system's view.
 
 const byId = id => document.getElementById(id);

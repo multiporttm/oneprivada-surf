@@ -1,7 +1,7 @@
 {
   "id": "/AndroidApp/",
-  "name": "Silk",
-  "short_name": "Silk",
+  "name": "Surf",
+  "short_name": "Surf",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

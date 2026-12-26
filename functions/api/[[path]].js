@@ -2,7 +2,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
 
-// Silk accounts and the clipboard handed from a phone to a computer. Clips are
+// Surf accounts and the clipboard handed from a phone to a computer. Clips are
 // encrypted on the device with a key this server never receives.
 
 const SESSION_MS = 90 * 24 * 3600 * 1000;
