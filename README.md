@@ -5,7 +5,7 @@ with no build step: serve the repository root. `functions/` holds the Surf accou
 server, which keeps accounts in the D1 database named in `wrangler.toml` (tables
 in `functions/schema.sql`).
 
-The browser's source is at https://github.com/multiporttm/SilkBrowser.
+The browser's source is at https://github.com/multiporttm/SurfBrowser.
 
 When installers are published, replace each "Coming soon" label in `index.html`
 with a link to the file.
